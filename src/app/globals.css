@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+/*
+ * Huisstijl Unboundmedia, overgenomen uit het WordPress-thema
+ * (wp-content/themes/unbound/assets/css/style.css).
+ * Tailwind maakt van elke --color-* hieronder klassen, bijvoorbeeld
+ * bg-lime, text-ink, border-line-dark.
+ */
+
+/* General Sans (Fontshare, ITF Free Font License). De bestanden staan niet in Git:
+   kopieer ze uit je thema naar public/fonts/ (zie README.md, stap 5).
+   Ontbreken ze, dan valt de app netjes terug op een systeemlettertype. */
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Semibold.woff2") format("woff2");
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "General Sans";
+  src: url("/fonts/GeneralSans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@theme {
+  /* Accent: alleen als vlak of op donker gebruiken (lime op wit is onleesbaar). */
+  --color-lime: #c7f94c;
+  --color-lime-hover: #b3e534;
+
+  /* Donker (zijbalk, panelen) */
+  --color-ink: #0e0e0e;
+  --color-ink-2: #161616;
+  --color-ink-3: #1f1f1f;
+  --color-line-dark: #2a2a2a;
+
+  /* Licht (werkvlak) */
+  --color-paper: #ffffff;
+  --color-paper-2: #f2f2f2;
+  --color-paper-3: #fafafa;
+  --color-blue-tint: #e9f2fb;
+
+  /* Signaal */
+  --color-signal-blue: #2559cc;
+  --color-signal-orange: #ff4d1c;
+  --color-signal-green: #17a34a;
+  --color-success: #15803d;
+  --color-error: #b92d0a;
+
+  /* Neutraal */
+  --color-muted: #6e6e6e;
+  --color-muted-2: #8d8d8d;
+  --color-line: #e7e7e7;
+
+  --font-sans: "General Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI",
+    Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+  background: var(--color-paper-3);
+  color: var(--color-ink);
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Zichtbare focus voor toetsenbordgebruikers (WCAG 2.2: 2.4.7 en 2.4.11). */
+:focus-visible {
+  outline: 3px solid var(--color-signal-blue);
+  outline-offset: 2px;
+}
+.on-dark :focus-visible {
+  outline-color: var(--color-lime);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
